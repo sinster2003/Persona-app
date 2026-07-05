@@ -1,0 +1,16 @@
+{
+    "name": "Persona Extension",
+    "description": "This extension explains highlighted text from article, blogs, etc",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "action": {
+        "default_popup": "index.html",
+        "default_icon": "react.svg"
+    },
+    "content_scripts": [
+        {
+            "js": ["src/content/content.tsx"],
+            "matches": ["https://developer.chrome.com/docs/extensions/*"]
+        }
+    ]
+}
