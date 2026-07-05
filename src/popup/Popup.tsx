@@ -9,18 +9,20 @@ const Popup = () => {
   const [reveal, setReveal] = useState(false);
 
   useEffect(() => {
-    chrome.storage.local.get("openAIAPI")
-    .then((result: { openAIAPI?: string }) => {
-        if(result.openAIAPI) {
+    chrome.storage.local.get("openAIAPI", (result: { openAIAPI?: string }) => {
+        if (chrome.runtime.lastError) {
+            console.error(chrome.runtime.lastError);
+            return;
+        }
+
+        if (result.openAIAPI) {
             setOpenAIAPI(result.openAIAPI);
             setIsKeySaved(true);
-        }
-        else {
+        } else {
             setOpenAIAPI("");
             setIsKeySaved(false);
         }
     })
-    .catch((err: any) => console.log(err));
   }, []);
 
   const handleSave = async () => {
