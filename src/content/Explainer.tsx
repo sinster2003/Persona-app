@@ -1,9 +1,9 @@
 import Button from "../components/Button";
 
-const Explainer = () => {
+const Explainer = ({ cb }: { cb: () => void }) => {
   return (
-    <div id="persona-explainer">
-      <Button />
+    <div className="persona-explainer-wrapper">
+      <Button cb={cb} />
     </div>
   )
 }

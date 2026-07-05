@@ -1,9 +1,10 @@
 
-const Button = () => {
-  console.log("button click");
+const Button = ({ cb }: { cb: () => void }) => {
   return (
-    <button id="persona_container_btn" style={{ backgroundColor: "blue", color: "white" }} onClick={() => console.log("click me")}>
-        Click Me
+    <button id="persona_container_btn" className="persona-container-btn" onClick={() => {
+        cb();
+    }}>
+        Explain
     </button>
   )
 }

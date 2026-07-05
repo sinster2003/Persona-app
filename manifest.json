@@ -3,6 +3,13 @@
     "description": "This extension explains highlighted text from article, blogs, etc",
     "version": "1.0.0",
     "manifest_version": 3,
+    "permissions": [
+        "sidePanel"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
     "action": {
         "default_popup": "index.html",
         "default_icon": "react.svg"
@@ -10,7 +17,10 @@
     "content_scripts": [
         {
             "js": ["src/content/content.tsx"],
-            "matches": ["https://developer.chrome.com/docs/extensions/*"]
+            "matches": ["<all_urls>"]
         }
-    ]
+    ],
+    "side_panel": {
+        "default_path": "sidebar.html"
+    }
 }

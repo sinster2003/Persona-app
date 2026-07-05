@@ -1,0 +1,8 @@
+.persona-explainer-container {
+    width: fit-content;
+    position: absolute;
+
+    .persona-explainer {
+        width: fit-content;
+    }
+}
